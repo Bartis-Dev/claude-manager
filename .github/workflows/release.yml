@@ -1,0 +1,77 @@
+name: release
+
+# Runs only on pushes to main and by hand. There is deliberately no
+# pull_request trigger: a fork's pull request never gets a write token or runs
+# here. Hosted runners only, no self-hosted ones.
+on:
+  push:
+    branches: [main]
+    paths:
+      - cmd/**
+      - internal/**
+      - go.mod
+      - go.sum
+      - .github/workflows/release.yml
+      - '!**/*_test.go'
+  workflow_dispatch:
+
+# Every release makes running installs update themselves and restart, so never run two at once.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    # A fork that enables Actions must not publish releases of its own.
+    if: ${{ !github.event.repository.fork }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Check
+        run: |
+          set -eu
+          unformatted="$(gofmt -l cmd internal)"
+          if [ -n "$unformatted" ]; then echo "gofmt needed:"; echo "$unformatted"; exit 1; fi
+          go vet ./...
+          GOOS=windows go vet ./...
+          GOOS=linux go vet ./...
+          GOOS=darwin go vet ./...
+          CGO_ENABLED=1 go test -race ./...
+      - name: Build
+        run: |
+          set -eu
+          TAG="v$(date -u +%Y.%m.%d)-${GITHUB_SHA::7}"
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          mkdir dist
+          for t in windows:amd64:.exe linux:amd64: linux:arm64: darwin:amd64: darwin:arm64:; do
+            os="${t%%:*}"; rest="${t#*:}"; arch="${rest%%:*}"; ext="${rest#*:}"
+            CGO_ENABLED=0 GOOS="$os" GOARCH="$arch" go build -trimpath \
+              -ldflags "-s -w -X main.version=$TAG" \
+              -o "dist/claude-manager-$os-$arch$ext" ./cmd/claude-manager
+          done
+          cd dist
+          sha256sum claude-manager-* > SHA256SUMS
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          cd dist
+          gh release create "$TAG" claude-manager-* SHA256SUMS \
+            --target "$GITHUB_SHA" --title "$TAG" --notes "$GITHUB_SHA"
+          # Keep the ten newest releases.
+          gh release list --limit 100 --json tagName,createdAt \
+            --jq 'sort_by(.createdAt) | reverse | .[10:] | .[].tagName' |
+            while read -r old; do gh release delete "$old" --cleanup-tag -y; done \
+            || echo "::warning::release retention failed"

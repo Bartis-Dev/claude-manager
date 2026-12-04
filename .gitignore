@@ -1,0 +1,5 @@
+*.log
+.env
+/claude-manager.exe
+/claude-manager
+/dist/

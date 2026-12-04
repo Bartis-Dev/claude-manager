@@ -1,0 +1,160 @@
+CFG projects=C:\Users\user\Desktop\coding\projects
+CFG logdir=C:\Users\user\AppData\Local\hubdir\logs
+CFG state=C:\Users\user\AppData\Local\claude-manager
+CFG bwstoken=C:\Users\user\.config\hubdir\bws-token
+CFG mirror=true export=true update=true repo=Bartis-Dev/claude-manager token=""
+CFG dotclaude=C:\Users\user\.claude
+CFG exportdir=C:\Users\user\Desktop\coding\projects\hubdir\.brain-export
+CFG tokensecret=gh-token-claude-all-repos
+CFG project=project-id-placeholder
+BWS env=[BWS_ACCESS_TOKEN=FAKETOKEN] args=["--server-url" "https://vault.bitwarden.eu" "--output" "json" "secret" "list" "project-id-placeholder"]
+MIRROR dry=false rc=0 err=<nil>
+BWS env=[BWS_ACCESS_TOKEN=FAKETOKEN] args=["--server-url" "https://vault.bitwarden.eu" "--output" "json" "secret" "list" "project-id-placeholder"]
+MIRROR dry=true rc=0 err=<nil>
+RCLONE [obscure] [-]
+RCLONE [obscure] [-]
+RCLONE [lsf] [r2:hubdir/mirror] [--max-depth] [1]
+  ENV RCLONE_CONFIG_CRYPT_PASSWORD2=OBS(RAWSALT9)
+  ENV RCLONE_CONFIG_CRYPT_PASSWORD=OBS(RAWPASS9)
+  ENV RCLONE_CONFIG_CRYPT_REMOTE=r2:hubdir/mirror
+  ENV RCLONE_CONFIG_CRYPT_TYPE=crypt
+  ENV RCLONE_CONFIG_R2_ACCESS_KEY_ID=AKID9
+  ENV RCLONE_CONFIG_R2_ENDPOINT=https://ACC9.r2.cloudflarestorage.com
+  ENV RCLONE_CONFIG_R2_NO_CHECK_BUCKET=true
+  ENV RCLONE_CONFIG_R2_PROVIDER=Cloudflare
+  ENV RCLONE_CONFIG_R2_SECRET_ACCESS_KEY=SAK9
+  ENV RCLONE_CONFIG_R2_TYPE=s3
+RCLONE [lsf] [crypt:] [--max-depth] [1]
+  ENV RCLONE_CONFIG_CRYPT_PASSWORD2=OBS(RAWSALT9)
+  ENV RCLONE_CONFIG_CRYPT_PASSWORD=OBS(RAWPASS9)
+  ENV RCLONE_CONFIG_CRYPT_REMOTE=r2:hubdir/mirror
+  ENV RCLONE_CONFIG_CRYPT_TYPE=crypt
+  ENV RCLONE_CONFIG_R2_ACCESS_KEY_ID=AKID9
+  ENV RCLONE_CONFIG_R2_ENDPOINT=https://ACC9.r2.cloudflarestorage.com
+  ENV RCLONE_CONFIG_R2_NO_CHECK_BUCKET=true
+  ENV RCLONE_CONFIG_R2_PROVIDER=Cloudflare
+  ENV RCLONE_CONFIG_R2_SECRET_ACCESS_KEY=SAK9
+  ENV RCLONE_CONFIG_R2_TYPE=s3
+RCLONE [sync] [C:\Users\user\Desktop\coding\projects] [crypt:projects] [--filter-from] [<FILTER:projects.txt] [--backup-dir] [crypt:backup/projects/2026-12-04] [--fast-list] [--update] [--use-server-modtime] [--local-no-check-updated] [--transfers] [16] [--checkers] [32] [--log-file] [<LOG>\mirror-2026-12-04.log] [--log-level] [INFO] [--stats] [0]
+  ENV RCLONE_CONFIG_CRYPT_PASSWORD2=OBS(RAWSALT9)
+  ENV RCLONE_CONFIG_CRYPT_PASSWORD=OBS(RAWPASS9)
+  ENV RCLONE_CONFIG_CRYPT_REMOTE=r2:hubdir/mirror
+  ENV RCLONE_CONFIG_CRYPT_TYPE=crypt
+  ENV RCLONE_CONFIG_R2_ACCESS_KEY_ID=AKID9
+  ENV RCLONE_CONFIG_R2_ENDPOINT=https://ACC9.r2.cloudflarestorage.com
+  ENV RCLONE_CONFIG_R2_NO_CHECK_BUCKET=true
+  ENV RCLONE_CONFIG_R2_PROVIDER=Cloudflare
+  ENV RCLONE_CONFIG_R2_SECRET_ACCESS_KEY=SAK9
+  ENV RCLONE_CONFIG_R2_TYPE=s3
+  FILTER readable
+RCLONE [sync] [C:\Users\user\.claude] [crypt:dot-claude] [--filter-from] [<FILTER:dot-claude.txt] [--backup-dir] [crypt:backup/dot-claude/2026-12-04] [--fast-list] [--update] [--use-server-modtime] [--local-no-check-updated] [--transfers] [16] [--checkers] [32] [--log-file] [<LOG>\mirror-2026-12-04.log] [--log-level] [INFO] [--stats] [0]
+  ENV RCLONE_CONFIG_CRYPT_PASSWORD2=OBS(RAWSALT9)
+  ENV RCLONE_CONFIG_CRYPT_PASSWORD=OBS(RAWPASS9)
+  ENV RCLONE_CONFIG_CRYPT_REMOTE=r2:hubdir/mirror
+  ENV RCLONE_CONFIG_CRYPT_TYPE=crypt
+  ENV RCLONE_CONFIG_R2_ACCESS_KEY_ID=AKID9
+  ENV RCLONE_CONFIG_R2_ENDPOINT=https://ACC9.r2.cloudflarestorage.com
+  ENV RCLONE_CONFIG_R2_NO_CHECK_BUCKET=true
+  ENV RCLONE_CONFIG_R2_PROVIDER=Cloudflare
+  ENV RCLONE_CONFIG_R2_SECRET_ACCESS_KEY=SAK9
+  ENV RCLONE_CONFIG_R2_TYPE=s3
+  FILTER readable
+RCLONE [lsf] [--dirs-only] [crypt:backup/projects]
+  ENV RCLONE_CONFIG_CRYPT_PASSWORD2=OBS(RAWSALT9)
+  ENV RCLONE_CONFIG_CRYPT_PASSWORD=OBS(RAWPASS9)
+  ENV RCLONE_CONFIG_CRYPT_REMOTE=r2:hubdir/mirror
+  ENV RCLONE_CONFIG_CRYPT_TYPE=crypt
+  ENV RCLONE_CONFIG_R2_ACCESS_KEY_ID=AKID9
+  ENV RCLONE_CONFIG_R2_ENDPOINT=https://ACC9.r2.cloudflarestorage.com
+  ENV RCLONE_CONFIG_R2_NO_CHECK_BUCKET=true
+  ENV RCLONE_CONFIG_R2_PROVIDER=Cloudflare
+  ENV RCLONE_CONFIG_R2_SECRET_ACCESS_KEY=SAK9
+  ENV RCLONE_CONFIG_R2_TYPE=s3
+RCLONE [purge] [crypt:backup/projects/2026-01-01] [--log-file] [<LOG>\mirror-2026-12-04.log] [--log-level] [INFO]
+  ENV RCLONE_CONFIG_CRYPT_PASSWORD2=OBS(RAWSALT9)
+  ENV RCLONE_CONFIG_CRYPT_PASSWORD=OBS(RAWPASS9)
+  ENV RCLONE_CONFIG_CRYPT_REMOTE=r2:hubdir/mirror
+  ENV RCLONE_CONFIG_CRYPT_TYPE=crypt
+  ENV RCLONE_CONFIG_R2_ACCESS_KEY_ID=AKID9
+  ENV RCLONE_CONFIG_R2_ENDPOINT=https://ACC9.r2.cloudflarestorage.com
+  ENV RCLONE_CONFIG_R2_NO_CHECK_BUCKET=true
+  ENV RCLONE_CONFIG_R2_PROVIDER=Cloudflare
+  ENV RCLONE_CONFIG_R2_SECRET_ACCESS_KEY=SAK9
+  ENV RCLONE_CONFIG_R2_TYPE=s3
+RCLONE [lsf] [--dirs-only] [crypt:backup/dot-claude]
+  ENV RCLONE_CONFIG_CRYPT_PASSWORD2=OBS(RAWSALT9)
+  ENV RCLONE_CONFIG_CRYPT_PASSWORD=OBS(RAWPASS9)
+  ENV RCLONE_CONFIG_CRYPT_REMOTE=r2:hubdir/mirror
+  ENV RCLONE_CONFIG_CRYPT_TYPE=crypt
+  ENV RCLONE_CONFIG_R2_ACCESS_KEY_ID=AKID9
+  ENV RCLONE_CONFIG_R2_ENDPOINT=https://ACC9.r2.cloudflarestorage.com
+  ENV RCLONE_CONFIG_R2_NO_CHECK_BUCKET=true
+  ENV RCLONE_CONFIG_R2_PROVIDER=Cloudflare
+  ENV RCLONE_CONFIG_R2_SECRET_ACCESS_KEY=SAK9
+  ENV RCLONE_CONFIG_R2_TYPE=s3
+RCLONE [purge] [crypt:backup/dot-claude/2026-01-01] [--log-file] [<LOG>\mirror-2026-12-04.log] [--log-level] [INFO]
+  ENV RCLONE_CONFIG_CRYPT_PASSWORD2=OBS(RAWSALT9)
+  ENV RCLONE_CONFIG_CRYPT_PASSWORD=OBS(RAWPASS9)
+  ENV RCLONE_CONFIG_CRYPT_REMOTE=r2:hubdir/mirror
+  ENV RCLONE_CONFIG_CRYPT_TYPE=crypt
+  ENV RCLONE_CONFIG_R2_ACCESS_KEY_ID=AKID9
+  ENV RCLONE_CONFIG_R2_ENDPOINT=https://ACC9.r2.cloudflarestorage.com
+  ENV RCLONE_CONFIG_R2_NO_CHECK_BUCKET=true
+  ENV RCLONE_CONFIG_R2_PROVIDER=Cloudflare
+  ENV RCLONE_CONFIG_R2_SECRET_ACCESS_KEY=SAK9
+  ENV RCLONE_CONFIG_R2_TYPE=s3
+RCLONE [obscure] [-]
+RCLONE [obscure] [-]
+RCLONE [lsf] [r2:hubdir/mirror] [--max-depth] [1]
+  ENV RCLONE_CONFIG_CRYPT_PASSWORD2=OBS(RAWSALT9)
+  ENV RCLONE_CONFIG_CRYPT_PASSWORD=OBS(RAWPASS9)
+  ENV RCLONE_CONFIG_CRYPT_REMOTE=r2:hubdir/mirror
+  ENV RCLONE_CONFIG_CRYPT_TYPE=crypt
+  ENV RCLONE_CONFIG_R2_ACCESS_KEY_ID=AKID9
+  ENV RCLONE_CONFIG_R2_ENDPOINT=https://ACC9.r2.cloudflarestorage.com
+  ENV RCLONE_CONFIG_R2_NO_CHECK_BUCKET=true
+  ENV RCLONE_CONFIG_R2_PROVIDER=Cloudflare
+  ENV RCLONE_CONFIG_R2_SECRET_ACCESS_KEY=SAK9
+  ENV RCLONE_CONFIG_R2_TYPE=s3
+RCLONE [lsf] [crypt:] [--max-depth] [1]
+  ENV RCLONE_CONFIG_CRYPT_PASSWORD2=OBS(RAWSALT9)
+  ENV RCLONE_CONFIG_CRYPT_PASSWORD=OBS(RAWPASS9)
+  ENV RCLONE_CONFIG_CRYPT_REMOTE=r2:hubdir/mirror
+  ENV RCLONE_CONFIG_CRYPT_TYPE=crypt
+  ENV RCLONE_CONFIG_R2_ACCESS_KEY_ID=AKID9
+  ENV RCLONE_CONFIG_R2_ENDPOINT=https://ACC9.r2.cloudflarestorage.com
+  ENV RCLONE_CONFIG_R2_NO_CHECK_BUCKET=true
+  ENV RCLONE_CONFIG_R2_PROVIDER=Cloudflare
+  ENV RCLONE_CONFIG_R2_SECRET_ACCESS_KEY=SAK9
+  ENV RCLONE_CONFIG_R2_TYPE=s3
+RCLONE [sync] [C:\Users\user\Desktop\coding\projects] [crypt:projects] [--filter-from] [<FILTER:projects.txt] [--backup-dir] [crypt:backup/projects/2026-12-04] [--fast-list] [--update] [--use-server-modtime] [--local-no-check-updated] [--transfers] [16] [--checkers] [32] [--log-file] [<LOG>\mirror-2026-12-04.log] [--log-level] [INFO] [--stats] [0] [--dry-run]
+  ENV RCLONE_CONFIG_CRYPT_PASSWORD2=OBS(RAWSALT9)
+  ENV RCLONE_CONFIG_CRYPT_PASSWORD=OBS(RAWPASS9)
+  ENV RCLONE_CONFIG_CRYPT_REMOTE=r2:hubdir/mirror
+  ENV RCLONE_CONFIG_CRYPT_TYPE=crypt
+  ENV RCLONE_CONFIG_R2_ACCESS_KEY_ID=AKID9
+  ENV RCLONE_CONFIG_R2_ENDPOINT=https://ACC9.r2.cloudflarestorage.com
+  ENV RCLONE_CONFIG_R2_NO_CHECK_BUCKET=true
+  ENV RCLONE_CONFIG_R2_PROVIDER=Cloudflare
+  ENV RCLONE_CONFIG_R2_SECRET_ACCESS_KEY=SAK9
+  ENV RCLONE_CONFIG_R2_TYPE=s3
+  FILTER readable
+RCLONE [sync] [C:\Users\user\.claude] [crypt:dot-claude] [--filter-from] [<FILTER:dot-claude.txt] [--backup-dir] [crypt:backup/dot-claude/2026-12-04] [--fast-list] [--update] [--use-server-modtime] [--local-no-check-updated] [--transfers] [16] [--checkers] [32] [--log-file] [<LOG>\mirror-2026-12-04.log] [--log-level] [INFO] [--stats] [0] [--dry-run]
+  ENV RCLONE_CONFIG_CRYPT_PASSWORD2=OBS(RAWSALT9)
+  ENV RCLONE_CONFIG_CRYPT_PASSWORD=OBS(RAWPASS9)
+  ENV RCLONE_CONFIG_CRYPT_REMOTE=r2:hubdir/mirror
+  ENV RCLONE_CONFIG_CRYPT_TYPE=crypt
+  ENV RCLONE_CONFIG_R2_ACCESS_KEY_ID=AKID9
+  ENV RCLONE_CONFIG_R2_ENDPOINT=https://ACC9.r2.cloudflarestorage.com
+  ENV RCLONE_CONFIG_R2_NO_CHECK_BUCKET=true
+  ENV RCLONE_CONFIG_R2_PROVIDER=Cloudflare
+  ENV RCLONE_CONFIG_R2_SECRET_ACCESS_KEY=SAK9
+  ENV RCLONE_CONFIG_R2_TYPE=s3
+  FILTER readable
+BWS env=[BWS_ACCESS_TOKEN=FAKETOKEN] args=["--server-url" "https://vault.bitwarden.eu" "--output" "json" "secret" "list" "project-id-placeholder"]
+EXPORT line="2026-12-04T12:00:00 brain-fri.json notes=1 todos=0" err=<nil>
+HTTP GET https://brain.example.com/export headers=[Authorization=Bearer KEY9 User-Agent=brain-client/1]
+EXPORTFILE rel=hubdir/.brain-export/brain-fri.json content={"tables":{"notes":[{"k":1}],"todos":[]}}
+EXPORTLOG 2026-12-04T12:00:00 brain-fri.json notes=1 todos=0
+RUNSLOG <TS> mirror run rc=0 took=Ns
+<TS> mirror dry-run rc=0 took=Ns

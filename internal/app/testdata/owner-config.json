@@ -1,0 +1,37 @@
+{
+  "projects": "C:\\Users\\user\\Desktop\\coding\\projects",
+  "log_dir": "C:\\Users\\user\\AppData\\Local\\hubdir\\logs",
+  "bws_token_file": "C:\\Users\\user\\.config\\hubdir\\bws-token",
+  "bws_project_id": "project-id-placeholder",
+  "bws_server_url": "https://vault.bitwarden.eu",
+  "update": true,
+  "update_token_secret": "gh-token-claude-all-repos",
+  "mirror": {
+    "account_id_secret": "r2-account-id",
+    "access_key_id_secret": "r2-hubdir-access-key-id",
+    "secret_access_key_secret": "r2-hubdir-secret-access-key",
+    "crypt_password_secret": "rclone-crypt-password",
+    "crypt_salt_secret": "rclone-crypt-salt",
+    "bucket_path": "hubdir/mirror",
+    "retention_days": 30,
+    "sets": [
+      {
+        "source": "C:\\Users\\user\\Desktop\\coding\\projects",
+        "name": "projects",
+        "filter": "C:\\Users\\user\\Desktop\\coding\\projects\\hubdir\\scripts\\mirror-filters.txt"
+      },
+      {
+        "source": "C:\\Users\\user\\.claude",
+        "name": "dot-claude",
+        "filter": "C:\\Users\\user\\Desktop\\coding\\projects\\hubdir\\scripts\\mirror-filters-dot-claude.txt"
+      }
+    ]
+  },
+  "export": {
+    "url": "https://brain.example.com",
+    "key_secret": "brain-export-key",
+    "dir": "C:\\Users\\user\\Desktop\\coding\\projects\\hubdir\\.brain-export",
+    "user_agent": "brain-client/1",
+    "hour": 12
+  }
+}
