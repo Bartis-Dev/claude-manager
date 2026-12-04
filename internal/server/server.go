@@ -27,7 +27,8 @@ type ClaudeStarter struct{ Exe, Projects, LogDir string }
 // scanTimeout bounds the process listing; a hung WMI or ps must not block startup.
 const scanTimeout = 30 * time.Second
 
-var serverArgs = []string{"remote-control", "--spawn", "same-dir", "--name", "manager"}
+// --chrome: Remote Control leaves Claude in Chrome off for spawned sessions by default.
+var serverArgs = []string{"remote-control", "--spawn", "same-dir", "--chrome", "--name", "manager"}
 
 // IsServerCmd reports whether cmdline is a Remote Control server started with
 // one of the given --name values. Win32_Process has no working directory, so

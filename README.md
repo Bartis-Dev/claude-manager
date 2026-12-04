@@ -4,7 +4,7 @@ A small resident program that keeps one [Claude Code](https://claude.com/claude-
 
 By default it does three things:
 
-- Runs `claude remote-control --spawn same-dir --name manager` in your working folder and restarts it when it exits. On Linux and macOS the server runs in its own process group, on Windows inside a job object, so it never outlives the manager.
+- Runs `claude remote-control --spawn same-dir --chrome --name manager` in your working folder (with Claude in Chrome on for its sessions) and restarts it when it exits. On Linux and macOS the server runs in its own process group, on Windows inside a job object, so it never outlives the manager.
 - Updates itself from GitHub Releases (checksum verified, with rollback if the new build does not come up).
 - Offers a local control endpoint on `127.0.0.1` for `status`, `restart` and `update`.
 

@@ -18,6 +18,7 @@ func TestIsServerCmd(t *testing.T) {
 		want bool
 	}{
 		{`claude.exe remote-control --spawn same-dir --name manager`, true},
+		{`claude.exe remote-control --spawn same-dir --chrome --name manager`, true},
 		{`claude.exe remote-control --name=manager`, true},
 		{`claude.exe remote-control --name hub`, true},
 		{`claude.exe remote-control --name=hub`, true},
@@ -211,5 +212,15 @@ func TestUpdateClaudeFailure(t *testing.T) {
 	b, a, err := UpdateClaude(context.Background(), runner)
 	if err == nil || b != "1.0.0" || a != "1.0.0" {
 		t.Fatalf("%q %q %v", b, a, err)
+	}
+}
+
+// Spawned Remote Control sessions get Claude in Chrome only with --chrome.
+func TestServerArgsEnableChrome(t *testing.T) {
+	if !strings.Contains(strings.Join(serverArgs, " "), "--chrome") {
+		t.Fatalf("serverArgs %v lacks --chrome", serverArgs)
+	}
+	if !IsServerCmd("claude.exe "+strings.Join(serverArgs, " "), "manager") {
+		t.Fatalf("IsServerCmd does not recognise serverArgs %v", serverArgs)
 	}
 }
