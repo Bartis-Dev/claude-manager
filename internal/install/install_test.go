@@ -27,7 +27,7 @@ func TestTaskXML(t *testing.T) {
 		`<LogonTrigger>`, `<UserId>PC-x-user</UserId>`,
 		`<TimeTrigger>`, `<StartBoundary>2026-12-02T09:05:07</StartBoundary>`,
 		`<Interval>PT1M</Interval>`, `<StopAtDurationEnd>false</StopAtDurationEnd>`,
-		`<LogonType>InteractiveToken</LogonType>`, `<RunLevel>LeastPrivilege</RunLevel>`,
+		`<LogonType>InteractiveToken</LogonType>`, `<RunLevel>HighestAvailable</RunLevel>`,
 		`<MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>`,
 		`<DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>`,
 		`<StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>`,
@@ -51,8 +51,12 @@ func (f *fake) deps(cl []server.ProcInfo) deps {
 			f.calls = append(f.calls, "schtasks "+strings.Join(args, " "))
 			return nil
 		},
+		self: 7,
 		list: func(image string) ([]server.ProcInfo, error) {
 			f.calls = append(f.calls, "list "+image)
+			if image == "claude-manager.exe" {
+				return []server.ProcInfo{{PID: 6}, {PID: 7}}, nil
+			}
 			return cl, nil
 		},
 		kill: func(pid int) error {
@@ -69,6 +73,8 @@ func TestFinishOrder(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := []string{
+		"schtasks /End /TN claude-manager",
+		"list claude-manager.exe", "kill 6",
 		"list claude.exe", "kill 5",
 		"schtasks /Run /TN claude-manager",
 		"schtasks /Delete /TN claude-manager install-finish /F",

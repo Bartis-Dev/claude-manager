@@ -30,7 +30,7 @@ Verify it against `SHA256SUMS` from the same release, then run `./claude-manager
 
 | OS | `install` copies the binary to | and registers |
 |---|---|---|
-| Windows | `%LOCALAPPDATA%\Programs\claude-manager\claude-manager.exe` | scheduled task `claude-manager` (logon, plus a one-minute repeat as watchdog). Ends the calling session, then starts the task. |
+| Windows | `%LOCALAPPDATA%\Programs\claude-manager\claude-manager.exe` | scheduled task `claude-manager` (logon, plus a one-minute repeat as watchdog). Ends the calling session, then starts the task. The task runs with highest privileges, so Claude Code and every Remote Control session run as administrator; run `install` from an elevated shell. |
 | Linux | `~/.local/bin/claude-manager` | systemd user unit `~/.config/systemd/user/claude-manager.service` (`Restart=always`), enabled and started. |
 | macOS | `~/Library/Application Support/claude-manager/bin/claude-manager` | LaunchAgent `~/Library/LaunchAgents/claude-manager.plist` (`RunAtLoad`, `KeepAlive`), loaded with `launchctl bootstrap`. |
 
@@ -175,7 +175,7 @@ Every hour the manager checks the latest release, downloads the asset for its ow
 
 ## Uninstall
 
-`claude-manager uninstall`. On Linux and macOS this stops the service and deletes the unit or agent and the installed binary. On Windows it ends and deletes the scheduled task; delete `%LOCALAPPDATA%\Programs\claude-manager` yourself. Config, state and logs are left in place on every OS.
+`claude-manager uninstall`. On Linux and macOS this stops the service and deletes the unit or agent and the installed binary. On Windows it ends and deletes the scheduled task (from an elevated shell); delete `%LOCALAPPDATA%\Programs\claude-manager` yourself. Config, state and logs are left in place on every OS.
 
 ## Not covered
 

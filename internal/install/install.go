@@ -47,7 +47,7 @@ func TaskXML(exe, user string, start time.Time) string {
     <Principal id="Author">
       <UserId>%[2]s</UserId>
       <LogonType>InteractiveToken</LogonType>
-      <RunLevel>LeastPrivilege</RunLevel>
+      <RunLevel>HighestAvailable</RunLevel>
     </Principal>
   </Principals>
   <Settings>
@@ -88,7 +88,7 @@ func FinishTaskXML(exe, user string) string {
     <Principal id="Author">
       <UserId>%[2]s</UserId>
       <LogonType>InteractiveToken</LogonType>
-      <RunLevel>LeastPrivilege</RunLevel>
+      <RunLevel>HighestAvailable</RunLevel>
     </Principal>
   </Principals>
   <Settings>
@@ -110,6 +110,7 @@ func FinishTaskXML(exe, user string) string {
 // deps are the side effects of Finish, injectable for tests.
 type deps struct {
 	schtasks func(ctx context.Context, args ...string) error
+	self     int // our own PID: Finish runs as claude-manager.exe too
 	list     func(image string) ([]server.ProcInfo, error)
 	kill     func(pid int) error
 }
@@ -127,6 +128,25 @@ func serverPIDs(list []server.ProcInfo) []int {
 
 // finish ends the running server so the new task starts a clean one, then starts the task.
 func finish(ctx context.Context, d deps, log *slog.Logger) error {
+	// The old manager must go too: with IgnoreNew, /Run is a no-op while it runs,
+	// and it would keep the old binary and run level. Its job object takes its server along.
+	if err := d.schtasks(ctx, "/End", "/TN", taskName); err != nil {
+		log.Info("end claude-manager task", "err", err) // not running
+	}
+	mgrs, err := d.list("claude-manager.exe")
+	if err != nil {
+		log.Error("list processes", "image", "claude-manager.exe", "err", err)
+	}
+	for _, p := range mgrs {
+		if p.PID == d.self {
+			continue
+		}
+		if err := d.kill(p.PID); err != nil {
+			log.Warn("kill", "pid", p.PID, "err", err)
+		} else {
+			log.Info("killed", "image", "claude-manager.exe", "pid", p.PID)
+		}
+	}
 	list, err := d.list("claude.exe")
 	if err != nil {
 		log.Error("list processes", "image", "claude.exe", "err", err)

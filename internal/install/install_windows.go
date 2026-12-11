@@ -15,6 +15,8 @@ import (
 	"strings"
 	"time"
 
+	"golang.org/x/sys/windows"
+
 	"github.com/Bartis-Dev/claude-manager/internal/config"
 	"github.com/Bartis-Dev/claude-manager/internal/server"
 )
@@ -48,8 +50,13 @@ func copyFile(src, dst string) error {
 		return err
 	}
 	if err := os.Rename(tmp, dst); err != nil {
-		os.Remove(tmp)
-		return err
+		// A running exe cannot be replaced, but it can be renamed; Finish then ends it.
+		aside := dst + ".install-old"
+		os.Remove(aside)
+		if os.Rename(dst, aside) != nil || os.Rename(tmp, dst) != nil {
+			os.Remove(tmp)
+			return err
+		}
 	}
 	return nil
 }
@@ -57,6 +64,10 @@ func copyFile(src, dst string) error {
 // Install copies self to its permanent place, registers the task and starts Finish
 // detached: Finish ends the server this process may be a child of.
 func Install(ctx context.Context, self string) error {
+	// The task runs with highest privileges, which schtasks only registers from an elevated process.
+	if !windows.GetCurrentProcessToken().IsElevated() {
+		return errors.New("install needs an elevated shell (Run as administrator): the task starts Claude Code as admin")
+	}
 	local := os.Getenv("LOCALAPPDATA")
 	if local == "" {
 		return errors.New("LOCALAPPDATA is not set")
@@ -125,6 +136,7 @@ func Finish(ctx context.Context) error {
 	defer lf.Close()
 	return finish(ctx, deps{
 		schtasks: schtasks,
+		self:     os.Getpid(),
 		list:     server.ListProcs,
 		kill: func(pid int) error {
 			p, err := os.FindProcess(pid)
